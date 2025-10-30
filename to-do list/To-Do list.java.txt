@@ -1,0 +1,91 @@
+// ToDoList.java
+// Simple console-based To-Do List application using Java
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class ToDoList {
+    private static ArrayList<String> tasks = new ArrayList<>();
+    private static Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice;
+        do {
+            System.out.println("\n===== TO-DO LIST APPLICATION =====");
+            System.out.println("1. Add Task");
+            System.out.println("2. View Tasks");
+            System.out.println("3. Update Task");
+            System.out.println("4. Delete Task");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            
+            while (!scanner.hasNextInt()) {
+                System.out.println("Please enter a valid number!");
+                scanner.next();
+            }
+            choice = scanner.nextInt();
+            scanner.nextLine(); // clear buffer
+
+            switch (choice) {
+                case 1 -> addTask();
+                case 2 -> viewTasks();
+                case 3 -> updateTask();
+                case 4 -> deleteTask();
+                case 5 -> System.out.println("Exiting... Thank you!");
+                default -> System.out.println("Invalid choice. Try again!");
+            }
+        } while (choice != 5);
+    }
+
+    private static void addTask() {
+        System.out.print("Enter the task: ");
+        String task = scanner.nextLine();
+        tasks.add(task);
+        System.out.println("Task added successfully!");
+    }
+
+    private static void viewTasks() {
+        System.out.println("\nYour Tasks:");
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks found!");
+        } else {
+            for (int i = 0; i < tasks.size(); i++) {
+                System.out.println((i + 1) + ". " + tasks.get(i));
+            }
+        }
+    }
+
+    private static void updateTask() {
+        viewTasks();
+        if (tasks.isEmpty()) return;
+
+        System.out.print("Enter the task number to update: ");
+        int index = scanner.nextInt();
+        scanner.nextLine();
+
+        if (index > 0 && index <= tasks.size()) {
+            System.out.print("Enter the new task: ");
+            String updatedTask = scanner.nextLine();
+            tasks.set(index - 1, updatedTask);
+            System.out.println("Task updated successfully!");
+        } else {
+            System.out.println("Invalid task number!");
+        }
+    }
+
+    private static void deleteTask() {
+        viewTasks();
+        if (tasks.isEmpty()) return;
+
+        System.out.print("Enter the task number to delete: ");
+        int index = scanner.nextInt();
+        scanner.nextLine();
+
+        if (index > 0 && index <= tasks.size()) {
+            tasks.remove(index - 1);
+            System.out.println("Task deleted successfully!");
+        } else {
+            System.out.println("Invalid task number!");
+        }
+    }
+}
